@@ -1,0 +1,83 @@
+.contact {
+  padding: 80px 10%;
+  background: #0f172a;
+  text-align: center;
+  min-height: 68vh; /* larger section height on desktop */
+}
+
+.contact h2 {
+  color: #22d3ee;
+}
+
+form {
+  max-width: 900px; /* wider form to match increased section width */
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+input, textarea {
+  padding: 14px 12px;
+  background: #111827;
+  border: 1px solid #22d3ee;
+  color: white;
+  border-radius: 10px;
+}
+
+button {
+  padding: 12px 20px;
+  background: #22d3ee;
+  border: none;
+  border-radius: 24px;
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding: 48px 6%;
+    min-height: 50vh;
+  }
+  form { max-width: 92%; }
+}
+
+/* social icons on contact page reuse hero styles but scoped */
+.contact .contact-socials {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 18px;
+}
+.contact .contact-socials a {
+  width: 44px;
+  height: 44px;
+  border: 2px solid #22d3ee;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: #22d3ee;
+  background: transparent;
+  text-decoration: none;
+}
+.contact .contact-socials i { pointer-events: none; }
+
+/* contact info (emails / phone) */
+.contact .contact-info {
+  margin: 14px 0 18px;
+  color: #cbd5e1;
+}
+.contact .contact-info p { margin: 6px 0; }
+.contact .contact-info a {
+  color: #22d3ee;
+  text-decoration: none;
+  font-weight: 600;
+}
+.contact .contact-info a:hover { text-decoration: underline; }
+
+/* fade-up entrance for contact block */
+.contact .contact-info,
+.contact .contact-socials { opacity: 0; transform: translateY(8px); animation: fadeUp 700ms ease forwards; animation-delay: 160ms; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}

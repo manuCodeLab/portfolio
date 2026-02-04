@@ -1,0 +1,123 @@
+.about {
+  padding: 80px 10%;
+  position: relative;
+  overflow: visible;
+}
+
+/* heading now lives inside the about-text on the right */
+.about-text h2 {
+  color: #22d3ee;
+  margin: 0 0 18px;
+  font-size: 2rem;
+}
+
+.about p {
+  color: #cbd5e1;
+  max-width: 700px;
+  margin: auto;
+}
+
+.about-inner {
+  display: flex;
+  align-items: center; /* vertical center */
+  justify-content: space-between;
+  gap: 48px;
+  margin-top: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.about-photo-wrap {
+  flex: 0 0 320px; /* fixed space for photo on left */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  overflow: hidden; /* ensure perfect circle crop */
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  border: 4px solid rgba(34,211,238,0.12);
+}
+
+.about-text {
+  flex: 1 1 480px;
+  text-align: left;
+}
+
+.about-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* favor face area vertically; tweak if your photo is offset */
+  object-position: 50% 30%;
+}
+
+/* Animation: slide photo from left, text from right when section becomes visible */
+.about-photo-wrap {
+  transform: translateX(-40px);
+  opacity: 0;
+}
+
+.about-text {
+  transform: translateX(40px);
+  opacity: 0;
+}
+
+.about-inner.in-view .about-photo-wrap {
+  animation: slideInLeft 700ms cubic-bezier(.2,.9,.2,1) forwards;
+}
+
+.about-inner.in-view .about-text {
+  animation: slideInRight 700ms cubic-bezier(.2,.9,.2,1) forwards;
+  animation-delay: 150ms;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-photo-wrap, .about-text, .about-inner.in-view .about-photo-wrap, .about-inner.in-view .about-text {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding: 40px 6%;
+  }
+  .about-inner { flex-direction: column-reverse; gap: 18px; }
+  .about-text { text-align: center; }
+  .about-photo { width: 100%; height: 100%; }
+  .about-photo-wrap { flex: 0 0 auto; width: 200px; height: 200px; border-radius: 50%; overflow: hidden; }
+}
+
+/* Decorative circle on the left of the about section */
+.about::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(34,211,238,0.18), rgba(34,211,238,0.06) 60%, transparent 70%);
+  box-shadow: 0 12px 36px rgba(2,6,23,0.35);
+  z-index: 0;
+}
+
+@media (max-width: 768px) {
+  .about::before { display: none; }
+}

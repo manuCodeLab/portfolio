@@ -1,0 +1,91 @@
+.skills {
+  padding: 60px 0;
+  background: linear-gradient(180deg, #071029 0%, #071a2a 100%);
+  color: #e6f7ff;
+}
+
+.skills h2 {
+  color: #22d3ee;
+}
+
+.skill-box {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.skill {
+  padding: 12px 25px;
+  border: 2px solid #22d3ee;
+  border-radius: 30px;
+}
+
+.skill-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(34,211,238,0.08);
+}
+.skills .card-title {
+  color: #aee6f7;
+  font-weight: 600;
+}
+.skills .card-body {
+  padding-top: 1rem;
+}
+.skills .text-muted {
+  color: rgba(255,255,255,0.65) !important;
+}
+.skills ul li span {
+  color: #e6f7ff;
+}
+
+/* Reveal animation (staggered using --delay on each card) */
+.skill-card {
+  transform: translateY(18px) scale(.995);
+  opacity: 0;
+}
+.skill-card.animate {
+  animation: cardFadeUp 600ms cubic-bezier(.2,.9,.3,1) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+.skill-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  transition: transform 220ms ease;
+}
+
+@keyframes cardFadeUp {
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  }
+}
+
+/* title entrance */
+.skills .display-6 {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: titleIn 700ms cubic-bezier(.2,.9,.3,1) forwards;
+  animation-delay: 80ms;
+}
+
+@keyframes titleIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* list-item stagger inside each card */
+.skill-card ul li {
+  transform: translateX(-10px);
+  opacity: 0;
+}
+.skill-card.animate ul li {
+  animation: itemSlideIn 420ms cubic-bezier(.2,.9,.3,1) forwards;
+  animation-delay: calc(var(--delay, 0ms) + var(--item-delay, 0ms));
+}
+
+@keyframes itemSlideIn {
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* subtle animated background removed to avoid infinite looping; static gradient used */

@@ -1,0 +1,117 @@
+.navbar {
+  color:blueviolet;
+  --nav-height: 60px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 10%;
+  z-index: 60;
+  background: rgba(2,6,23,0.65);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* blinking logo dot */
+.logo-dot {
+  color: #22d3ee;
+  margin-left: 6px;
+  display: inline-block;
+  animation: blink 2000ms steps(2, start) infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.navbar li a {
+  cursor: pointer;
+  color: #cbd5e1;
+  text-decoration: none;
+}
+.navbar li a.active {
+  color: #22d3ee;
+}
+
+/* Mobile toggle button */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #cbd5e1;
+  position: relative;
+}
+.hamburger::before,
+.hamburger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  background: #cbd5e1;
+  transition: transform 0.25s ease;
+}
+.hamburger::before { top: -7px; }
+.hamburger::after { top: 7px; }
+.hamburger.open { background: transparent; }
+.hamburger.open::before { transform: translateY(7px) rotate(45deg); }
+.hamburger.open::after { transform: translateY(-7px) rotate(-45deg); }
+
+/* Responsive menu */
+.nav-list { list-style: none; display:flex; gap:30px; }
+
+/* entrance animation for nav items when .ready is added */
+.nav-list.ready li { opacity: 0; transform: translateY(-6px); }
+.nav-list.ready li {
+  animation: navItemIn 420ms ease forwards;
+}
+.nav-list.ready li:nth-child(1) { animation-delay: 0ms; }
+.nav-list.ready li:nth-child(2) { animation-delay: 60ms; }
+.nav-list.ready li:nth-child(3) { animation-delay: 120ms; }
+.nav-list.ready li:nth-child(4) { animation-delay: 180ms; }
+.nav-list.ready li:nth-child(5) { animation-delay: 240ms; }
+
+@keyframes navItemIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .nav-toggle { display: block; }
+  .nav-list {
+    position: absolute;
+    top: 72px;
+    left: 10%;
+    right: 10%;
+    background: rgba(2,6,23,0.95);
+    padding: 18px;
+    border-radius: 10px;
+    display: none !important;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 8px 24px rgba(2,6,23,0.6);
+    z-index: 40;
+  }
+  .nav-list.open { display: flex !important; }
+  .nav-list li { padding: 8px 12px; }
+}
